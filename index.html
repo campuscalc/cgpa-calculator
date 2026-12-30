@@ -87,8 +87,8 @@ footer{border-top:1px solid #2a1f45;padding:26px 18px;text-align:center;color:#8
 <!-- CGPA -->
 <section class="card panel active" id="panel-cgpa">
 <h2>CGPA Calculator</h2>
-<p class="sub">Add each subject with its credits and grade point (10-point scale). Works for SGPA of one semester or CGPA across subjects.</p>
-<table><thead><tr><th>Subject (optional)</th><th style="width:26%">Credits</th><th style="width:26%">Grade Point</th><th style="width:44px"></th></tr></thead>
+<p class="sub">Add each subject with its credits and grade point (10-point scale, decimals like 8.75 allowed). Works for SGPA of one semester or CGPA across subjects.</p>
+<table><thead><tr><th>Subject (optional)</th><th style="width:26%">Credits</th><th style="width:26%">Grade Point (decimal ok)</th><th style="width:44px"></th></tr></thead>
 <tbody id="cgpaRows"></tbody></table>
 <div class="btns">
 <button class="ghost" onclick="addRow()">+ Add Subject</button>
@@ -181,8 +181,8 @@ function shareLink(id,text){$(id).href='https://wa.me/?text='+encodeURIComponent
 function addRow(name='',credits='',gp=''){
   const tr=document.createElement('tr');
   tr.innerHTML=`<td><input placeholder="Subject" value="${name}"></td>
-  <td><input type="number" class="cr" min="0" step="0.5" placeholder="4" value="${credits}"></td>
-  <td><input type="number" class="gp" min="0" max="10" step="0.1" placeholder="9" value="${gp}"></td>
+  <td><input type="number" class="cr" min="0" step="any" placeholder="4" value="${credits}"></td>
+  <td><input type="number" class="gp" min="0" max="10" step="any" placeholder="e.g. 8.75" value="${gp}"></td>
   <td><button class="del" title="Remove" onclick="this.closest('tr').remove()">✕</button></td>`;
   $('cgpaRows').appendChild(tr);
 }
