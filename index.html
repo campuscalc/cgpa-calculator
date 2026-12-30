@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CampusCalc — Free CGPA, Attendance & Percentage Calculator for Students</title>
+<meta name="description" content="Free student tools: CGPA calculator, attendance bunk calculator (75% rule), CGPA to percentage converter and marks percentage calculator. Fast, no sign-up, works on mobile.">
+<meta property="og:title" content="CampusCalc — Free Student Calculators">
+<meta property="og:description" content="Calculate CGPA, check how many classes you can bunk, convert CGPA to percentage. Free, no sign-up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%236d28d9'/><text x='50' y='68' font-size='52' text-anchor='middle' fill='white' font-family='Arial' font-weight='bold'>C</text></svg>">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,-apple-system,Roboto,Arial,sans-serif}
+body{background:#0b0714;color:#f3f0ff;min-height:100vh}
+a{color:#c4b5fd}
+header{position:sticky;top:0;z-index:10;background:rgba(11,7,20,.88);backdrop-filter:blur(10px);border-bottom:1px solid #2a1f45}
+.nav{max-width:1080px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:14px 18px}
+.logo{font-size:1.35rem;font-weight:800;letter-spacing:.3px}.logo span{color:#a78bfa}
+.nav a.btn{background:#7c3aed;color:#fff;text-decoration:none;padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem}
+.hero{max-width:1080px;margin:auto;padding:52px 18px 10px;text-align:center}
+.hero h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;font-weight:900}
+.hero h1 em{font-style:normal;background:linear-gradient(90deg,#a78bfa,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{color:#bdb3d9;margin:16px auto 0;max-width:620px;font-size:1.05rem;line-height:1.6}
+.badges{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:20px}
+.badge{background:#1b1230;border:1px solid #37265e;padding:7px 14px;border-radius:999px;font-size:.85rem;color:#d6ccf5}
+.tabs{max-width:1080px;margin:34px auto 0;padding:0 18px;display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.tab{background:#1b1230;border:1px solid #37265e;color:#d6ccf5;padding:12px 20px;border-radius:14px;font-size:1rem;font-weight:700;cursor:pointer;transition:.2s}
+.tab:hover{border-color:#7c3aed}
+.tab.active{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border-color:transparent}
+main{max-width:760px;margin:26px auto 60px;padding:0 18px}
+.card{background:#150d28;border:1px solid #2a1f45;border-radius:22px;padding:28px;box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.card h2{font-size:1.5rem;margin-bottom:6px}
+.card .sub{color:#a99cc9;margin-bottom:22px;line-height:1.55;font-size:.95rem}
+.panel{display:none}.panel.active{display:block}
+table{width:100%;border-collapse:collapse;margin-bottom:14px}
+th{text-align:left;color:#a99cc9;font-size:.82rem;text-transform:uppercase;letter-spacing:.6px;padding:8px 6px}
+td{padding:5px 6px}
+input,select{width:100%;background:#0f0920;border:1px solid #37265e;color:#fff;border-radius:11px;padding:12px;font-size:1rem;outline:none}
+input:focus,select:focus{border-color:#8b5cf6}
+.del{background:none;border:none;color:#f87171;font-size:1.15rem;cursor:pointer;padding:6px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+label{font-size:.88rem;color:#c9bde8;font-weight:600;display:block;margin-bottom:7px}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
+button.primary{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:none;padding:14px 26px;border-radius:13px;font-size:1rem;font-weight:800;cursor:pointer}
+button.ghost{background:#1b1230;color:#d6ccf5;border:1px solid #37265e;padding:14px 20px;border-radius:13px;font-size:.95rem;font-weight:700;cursor:pointer}
+.result{display:none;margin-top:24px;background:linear-gradient(135deg,#241145,#3b0f2e);border:1px solid #6d28d9;border-radius:18px;padding:24px;text-align:center}
+.result.show{display:block}
+.result .big{font-size:3rem;font-weight:900;line-height:1.1}
+.result .msg{color:#d6ccf5;margin-top:8px;line-height:1.6}
+.share{display:inline-block;margin-top:16px;background:#22c55e;color:#fff;text-decoration:none;font-weight:800;padding:12px 22px;border-radius:999px}
+.err{display:none;margin-top:16px;background:#3b0f1e;border:1px solid #be123c;color:#fecdd3;padding:13px 16px;border-radius:12px;font-size:.95rem}
+.err.show{display:block}
+.faq{max-width:760px;margin:0 auto 60px;padding:0 18px}
+.faq h2{margin-bottom:16px}
+.faq details{background:#150d28;border:1px solid #2a1f45;border-radius:14px;padding:16px 18px;margin-bottom:10px}
+.faq summary{font-weight:700;cursor:pointer}
+.faq p{color:#bdb3d9;margin-top:10px;line-height:1.65;font-size:.95rem}
+.cta{max-width:760px;margin:0 auto 70px;padding:0 18px}
+.cta .box{background:linear-gradient(135deg,#7c3aed,#db2777);border-radius:22px;padding:32px;text-align:center}
+.cta h2{font-size:1.6rem;margin-bottom:10px}
+.cta p{opacity:.92;line-height:1.6;margin-bottom:20px}
+.cta a{background:#fff;color:#6d28d9;font-weight:900;text-decoration:none;padding:14px 28px;border-radius:999px;display:inline-block}
+footer{border-top:1px solid #2a1f45;padding:26px 18px;text-align:center;color:#8f81b5;font-size:.9rem;line-height:1.7}
+@media(max-width:560px){.row{grid-template-columns:1fr}.card{padding:20px}.result .big{font-size:2.4rem}}
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"CampusCalc","applicationCategory":"EducationalApplication","operatingSystem":"Any","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"description":"Free CGPA calculator, attendance bunk calculator and percentage converter for students."}
+</script>
+</head>
+<body>
+<header><div class="nav"><div class="logo">Campus<span>Calc</span></div><a class="btn" href="#tools">Start Calculating</a></div></header>
+
+<section class="hero">
+<h1>Student calculators,<br><em>zero headache.</em></h1>
+<p>CGPA, attendance bunk limit, percentage conversion — the three calculations every student does every semester. Free forever, no sign-up, works instantly on your phone.</p>
+<div class="badges"><span class="badge">✓ 100% Free</span><span class="badge">✓ No Sign-up</span><span class="badge">✓ Mobile Friendly</span><span class="badge">✓ Instant Results</span></div>
+</section>
+
+<div class="tabs" id="tools">
+<button class="tab active" data-panel="cgpa">🎓 CGPA Calculator</button>
+<button class="tab" data-panel="attendance">🏃 Attendance / Bunk</button>
+<button class="tab" data-panel="convert">🔁 CGPA → Percentage</button>
+<button class="tab" data-panel="marks">📊 Marks Percentage</button>
+</div>
+
+<main>
+<!-- CGPA -->
+<section class="card panel active" id="panel-cgpa">
+<h2>CGPA Calculator</h2>
+<p class="sub">Add each subject with its credits and grade point (10-point scale). Works for SGPA of one semester or CGPA across subjects.</p>
+<table><thead><tr><th>Subject (optional)</th><th style="width:26%">Credits</th><th style="width:26%">Grade Point</th><th style="width:44px"></th></tr></thead>
+<tbody id="cgpaRows"></tbody></table>
+<div class="btns">
+<button class="ghost" onclick="addRow()">+ Add Subject</button>
+<button class="primary" onclick="calcCGPA()">Calculate CGPA</button>
+</div>
+<div class="err" id="cgpaErr"></div>
+<div class="result" id="cgpaResult"><div class="big" id="cgpaBig"></div><div class="msg" id="cgpaMsg"></div>
+<a class="share" id="cgpaShare" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+</section>
+
+<!-- Attendance -->
+<section class="card panel" id="panel-attendance">
+<h2>Attendance &amp; Bunk Calculator</h2>
+<p class="sub">Find your current attendance, how many classes you can safely bunk, or how many you must attend to reach your target.</p>
+<div class="row">
+<div><label>Classes attended</label><input type="number" id="attAttended" min="0" placeholder="e.g. 42"></div>
+<div><label>Total classes held</label><input type="number" id="attTotal" min="1" placeholder="e.g. 55"></div>
+</div>
+<div class="row">
+<div><label>Target attendance %</label><input type="number" id="attTarget" min="1" max="100" value="75"></div>
+<div></div>
+</div>
+<div class="btns"><button class="primary" onclick="calcAttendance()">Check My Attendance</button></div>
+<div class="err" id="attErr"></div>
+<div class="result" id="attResult"><div class="big" id="attBig"></div><div class="msg" id="attMsg"></div>
+<a class="share" id="attShare" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+</section>
+
+<!-- Convert -->
+<section class="card panel" id="panel-convert">
+<h2>CGPA to Percentage Converter</h2>
+<p class="sub">Different universities use different formulas. Pick yours — the most common is CGPA × 9.5.</p>
+<div class="row">
+<div><label>Your CGPA (out of 10)</label><input type="number" id="convCgpa" step="0.01" min="0" max="10" placeholder="e.g. 8.75"></div>
+<div><label>Formula</label><select id="convFormula">
+<option value="9.5">CGPA × 9.5 (CBSE / most universities)</option>
+<option value="minus"> (CGPA − 0.5) × 10</option>
+<option value="10">CGPA × 10</option>
+</select></div>
+</div>
+<div class="btns"><button class="primary" onclick="calcConvert()">Convert</button></div>
+<div class="err" id="convErr"></div>
+<div class="result" id="convResult"><div class="big" id="convBig"></div><div class="msg" id="convMsg"></div>
+<a class="share" id="convShare" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+</section>
+
+<!-- Marks -->
+<section class="card panel" id="panel-marks">
+<h2>Marks Percentage Calculator</h2>
+<p class="sub">Enter marks obtained and total marks — get your percentage instantly.</p>
+<div class="row">
+<div><label>Marks obtained</label><input type="number" id="marksGot" min="0" placeholder="e.g. 437"></div>
+<div><label>Total marks</label><input type="number" id="marksTotal" min="1" placeholder="e.g. 500"></div>
+</div>
+<div class="btns"><button class="primary" onclick="calcMarks()">Calculate Percentage</button></div>
+<div class="err" id="marksErr"></div>
+<div class="result" id="marksResult"><div class="big" id="marksBig"></div><div class="msg" id="marksMsg"></div>
+<a class="share" id="marksShare" target="_blank" rel="noopener">Share on WhatsApp</a></div>
+</section>
+</main>
+
+<section class="faq">
+<h2>Frequently Asked Questions</h2>
+<details><summary>How is CGPA calculated?</summary><p>CGPA = Σ (Credits × Grade Point) ÷ Σ Credits. Each subject's grade point is weighted by its credits, so a 4-credit subject affects your CGPA more than a 2-credit lab.</p></details>
+<details><summary>How many classes can I bunk at 75% attendance?</summary><p>It depends on your current numbers. Enter attended and total classes above — CampusCalc tells you exactly how many more classes you can miss while staying at or above your target, or how many you must attend in a row to recover.</p></details>
+<details><summary>Is CGPA × 9.5 the correct percentage formula?</summary><p>It's the most widely used conversion (CBSE and many Indian universities), but some universities use (CGPA − 0.5) × 10 or CGPA × 10. Always confirm your university's official formula for applications.</p></details>
+<details><summary>Is CampusCalc really free?</summary><p>Yes — all tools are free, with no sign-up and no data collected. Your numbers never leave your phone; calculations happen in your browser.</p></details>
+</section>
+
+<section class="cta"><div class="box">
+<h2>Need a website for your business?</h2>
+<p>CampusCalc is built by Saketh, a freelance web developer from Warangal. Coaching institute, gym, salon, shop or clinic — get a fast, mobile-friendly website that brings enquiries.</p>
+<a href="mailto:sakethkandakatla404@gmail.com?subject=I%20need%20a%20website%20for%20my%20business">Get My Website →</a>
+</div></section>
+
+<footer>CampusCalc — free tools for students, made with ❤️ in Warangal, India.<br>Results are estimates; always verify with your university's official rules.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+  document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));
+  t.classList.add('active');$('panel-'+t.dataset.panel).classList.add('active');
+}));
+function showErr(id,msg){const e=$(id);e.textContent=msg;e.classList.add('show');}
+function hideErr(id){$(id).classList.remove('show');}
+function shareLink(id,text){$(id).href='https://wa.me/?text='+encodeURIComponent(text+'\nCalculate yours free: '+location.href);}
+
+/* CGPA */
+function addRow(name='',credits='',gp=''){
+  const tr=document.createElement('tr');
+  tr.innerHTML=`<td><input placeholder="Subject" value="${name}"></td>
+  <td><input type="number" class="cr" min="0" step="0.5" placeholder="4" value="${credits}"></td>
+  <td><input type="number" class="gp" min="0" max="10" step="0.1" placeholder="9" value="${gp}"></td>
+  <td><button class="del" title="Remove" onclick="this.closest('tr').remove()">✕</button></td>`;
+  $('cgpaRows').appendChild(tr);
+}
+for(let i=0;i<5;i++)addRow();
+function calcCGPA(){
+  hideErr('cgpaErr');
+  let pts=0,cr=0,count=0;
+  document.querySelectorAll('#cgpaRows tr').forEach(tr=>{
+    const c=parseFloat(tr.querySelector('.cr').value),g=parseFloat(tr.querySelector('.gp').value);
+    if(!isNaN(c)&&!isNaN(g)&&c>0&&g>=0&&g<=10){pts+=c*g;cr+=c;count++;}
+  });
+  if(count===0||cr===0){showErr('cgpaErr','Please enter credits and grade point (0–10) for at least one subject.');return;}
+  const cgpa=pts/cr;
+  $('cgpaBig').textContent=cgpa.toFixed(2)+' CGPA';
+  $('cgpaMsg').innerHTML=`From ${count} subject(s), ${cr} total credits.<br>Approx. percentage (×9.5): <b>${(cgpa*9.5).toFixed(1)}%</b>`;
+  $('cgpaResult').classList.add('show');
+  shareLink('cgpaShare',`🎓 My CGPA is ${cgpa.toFixed(2)} (approx ${(cgpa*9.5).toFixed(1)}%)!`);
+}
+
+/* Attendance */
+function calcAttendance(){
+  hideErr('attErr');
+  const a=parseFloat($('attAttended').value),t=parseFloat($('attTotal').value),target=parseFloat($('attTarget').value)/100;
+  if(isNaN(a)||isNaN(t)||t<=0||a<0||a>t||isNaN(target)||target<=0||target>1){
+    showErr('attErr','Enter valid numbers: attended cannot be more than total classes.');return;}
+  const pct=a/t*100;
+  let msg;
+  if(a/t>=target){
+    const bunk=Math.floor(a/target-t);
+    msg=bunk>0?`✅ You're safe! You can bunk <b>${bunk} more class(es)</b> and still stay at or above ${(target*100)}%.`
+              :`⚠️ You're exactly on the edge. Attend the next class to stay safe.`;
+  }else{
+    const need=Math.ceil((target*t-a)/(1-target));
+    msg=`🚨 Below target! Attend the next <b>${need} class(es)</b> in a row to reach ${(target*100)}%. No bunking till then!`;
+  }
+  $('attBig').textContent=pct.toFixed(1)+'%';
+  $('attMsg').innerHTML=`${a} of ${t} classes attended.<br>${msg}`;
+  $('attResult').classList.add('show');
+  shareLink('attShare',`🏃 My attendance is ${pct.toFixed(1)}% (${a}/${t}). Check yours — bunk calculator:`);
+}
+
+/* Convert */
+function calcConvert(){
+  hideErr('convErr');
+  const c=parseFloat($('convCgpa').value),f=$('convFormula').value;
+  if(isNaN(c)||c<0||c>10){showErr('convErr','Enter a CGPA between 0 and 10.');return;}
+  let pct,label;
+  if(f==='9.5'){pct=c*9.5;label='CGPA × 9.5';}
+  else if(f==='minus'){pct=(c-0.5)*10;label='(CGPA − 0.5) × 10';}
+  else{pct=c*10;label='CGPA × 10';}
+  pct=Math.max(0,Math.min(100,pct));
+  $('convBig').textContent=pct.toFixed(2)+'%';
+  $('convMsg').innerHTML=`${c.toFixed(2)} CGPA using formula <b>${label}</b>.`;
+  $('convResult').classList.add('show');
+  shareLink('convShare',`🔁 ${c.toFixed(2)} CGPA = ${pct.toFixed(2)}%`);
+}
+
+/* Marks */
+function calcMarks(){
+  hideErr('marksErr');
+  const g=parseFloat($('marksGot').value),t=parseFloat($('marksTotal').value);
+  if(isNaN(g)||isNaN(t)||t<=0||g<0||g>t){showErr('marksErr','Enter valid marks: obtained cannot exceed total.');return;}
+  const pct=g/t*100;
+  $('marksBig').textContent=pct.toFixed(2)+'%';
+  $('marksMsg').innerHTML=`You scored <b>${g} out of ${t}</b>.`;
+  $('marksResult').classList.add('show');
+  shareLink('marksShare',`📊 I scored ${pct.toFixed(2)}% (${g}/${t})!`);
+}
+</script>
+</body>
+</html>
