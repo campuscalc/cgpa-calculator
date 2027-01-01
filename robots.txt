@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://campuscalc.github.io/cgpa-calculator/sitemap.xml

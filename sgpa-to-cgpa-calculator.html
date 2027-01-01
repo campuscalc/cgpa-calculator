@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SGPA to CGPA Calculator – Convert Semester SGPA to CGPA Free | CampusCalc</title>
+<meta name="description" content="Free SGPA to CGPA calculator for students. Enter each semester SGPA and credits to get your exact CGPA with formula and example. No sign-up.">
+<link rel="canonical" href="https://campuscalc.github.io/cgpa-calculator/sgpa-to-cgpa-calculator.html">
+<style>body{font-family:system-ui,Arial,sans-serif;background:#0b0714;color:#f3f0ff;margin:0;line-height:1.65}main{max-width:760px;margin:auto;padding:32px 18px 60px}a{color:#c4b5fd}.card{background:#150d28;border:1px solid #2a1f45;border-radius:18px;padding:24px;margin:22px 0}input{width:100%;padding:12px;border-radius:10px;border:1px solid #37265e;background:#0f0920;color:#fff;box-sizing:border-box;margin:6px 0 14px}button{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:0;padding:14px 24px;border-radius:12px;font-weight:800;cursor:pointer}.big{font-size:2.4rem;font-weight:900}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #2a1f45;text-align:left}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I convert SGPA to CGPA?","acceptedAnswer":{"@type":"Answer","text":"CGPA = sum of (SGPA of each semester × credits of that semester) divided by total credits. If all semesters have equal credits, CGPA is the simple average of all SGPAs."}},{"@type":"Question","name":"Is CGPA just the average of SGPA?","acceptedAnswer":{"@type":"Answer","text":"Only when every semester has the same total credits. Otherwise use the credit-weighted formula."}}]}</script>
+</head><body><main>
+<p><a href="./">← CampusCalc home</a></p>
+<h1>SGPA to CGPA Calculator</h1>
+<p>Enter your SGPA for each semester. Add semester credits if they differ — otherwise leave credits as 1 for a simple average. Grade points stay whole numbers in subject calculations; SGPA itself can be decimal.</p>
+<div class="card">
+<div id="rows"></div>
+<button onclick="addRow()">+ Add semester</button>
+<button onclick="calc()">Calculate CGPA</button>
+<p class="big" id="out"></p><p id="msg"></p>
+</div>
+<h2>Formula</h2>
+<p><strong>CGPA = Σ (SGPA × Semester Credits) ÷ Σ Semester Credits</strong></p>
+<h2>Example</h2>
+<table><tr><th>Semester</th><th>SGPA</th><th>Credits</th></tr>
+<tr><td>1</td><td>8.40</td><td>22</td></tr><tr><td>2</td><td>8.90</td><td>24</td></tr><tr><td>3</td><td>9.10</td><td>23</td></tr></table>
+<p>CGPA = (8.40×22 + 8.90×24 + 9.10×23) ÷ 69 = <strong>8.80</strong>. Approx percentage = 8.80 × 9.5 = 83.6%.</p>
+<h2>More free tools</h2>
+<ul><li><a href="./">CGPA Calculator (subject-wise)</a></li><li><a href="attendance-percentage-calculator.html">Attendance Percentage Calculator</a></li><li><a href="how-many-classes-can-i-bunk.html">How Many Classes Can I Bunk?</a></li></ul>
+<script>
+function addRow(){const d=document.createElement('div');d.innerHTML='<label>Semester SGPA</label><input class="sg" type="number" step="0.01" min="0" max="10" placeholder="e.g. 8.75"><label>Semester credits (optional)</label><input class="cr" type="number" step="any" min="0" placeholder="1">';document.getElementById('rows').appendChild(d)}
+addRow();addRow();addRow();addRow();
+function calc(){let p=0,c=0,n=0;document.querySelectorAll('#rows > div').forEach(d=>{const s=parseFloat(d.querySelector('.sg').value);let cr=parseFloat(d.querySelector('.cr').value);if(isNaN(cr)||cr<=0)cr=1;if(!isNaN(s)&&s>=0&&s<=10){p+=s*cr;c+=cr;n++}});if(!n){document.getElementById('msg').textContent='Enter at least one SGPA between 0 and 10.';return}const v=p/c;document.getElementById('out').textContent=v.toFixed(2)+' CGPA';document.getElementById('msg').innerHTML=n+' semester(s). Approx percentage (×9.5): <b>'+(v*9.5).toFixed(1)+'%</b>'}
+</script>
+<script data-goatcounter="https://saketh076.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</main></body></html>

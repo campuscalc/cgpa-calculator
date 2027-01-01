@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Attendance Percentage Calculator – 75% Rule Calculator for Students | CampusCalc</title>
+<meta name="description" content="Free attendance percentage calculator. Enter classes attended and total classes to check your percentage, classes needed for 75%, and safe bunk limit.">
+<link rel="canonical" href="https://campuscalc.github.io/cgpa-calculator/attendance-percentage-calculator.html">
+<style>body{font-family:system-ui,Arial,sans-serif;background:#0b0714;color:#f3f0ff;margin:0;line-height:1.65}main{max-width:760px;margin:auto;padding:32px 18px 60px}a{color:#c4b5fd}.card{background:#150d28;border:1px solid #2a1f45;border-radius:18px;padding:24px;margin:22px 0}input{width:100%;padding:12px;border-radius:10px;border:1px solid #37265e;background:#0f0920;color:#fff;box-sizing:border-box;margin:6px 0 14px}button{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:0;padding:14px 24px;border-radius:12px;font-weight:800;cursor:pointer}.big{font-size:2.4rem;font-weight:900}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How is attendance percentage calculated?","acceptedAnswer":{"@type":"Answer","text":"Attendance percentage = classes attended divided by total classes held, multiplied by 100."}},{"@type":"Question","name":"How many classes do I need for 75% attendance?","acceptedAnswer":{"@type":"Answer","text":"If below 75%, classes to attend in a row = ceil((0.75 × total − attended) ÷ 0.25)."}] } </script>
+</head><body><main>
+<p><a href="./">← CampusCalc home</a></p>
+<h1>Attendance Percentage Calculator</h1>
+<p>Check your attendance percentage instantly and see whether you are safe under the 75% rule.</p>
+<div class="card">
+<label>Classes attended</label><input id="a" type="number" min="0" placeholder="e.g. 42">
+<label>Total classes held</label><input id="t" type="number" min="1" placeholder="e.g. 55">
+<label>Target %</label><input id="target" type="number" min="1" max="100" value="75">
+<button onclick="calc()">Check Attendance</button>
+<p class="big" id="out"></p><p id="msg"></p></div>
+<h2>Formula</h2><p><strong>Attendance % = (Classes Attended ÷ Total Classes) × 100</strong></p>
+<p>Example: 42 attended out of 55 total = 42 ÷ 55 × 100 = <strong>76.4%</strong> — just above 75%, so bunking is risky.</p>
+<h2>Below 75%?</h2><p>Classes to attend in a row = ceil((0.75 × total − attended) ÷ 0.25). Example: 30/50 = 60%. Need ceil((37.5−30)÷0.25) = <strong>30 classes in a row</strong> to reach 75%.</p>
+<h2>More free tools</h2><ul><li><a href="how-many-classes-can-i-bunk.html">How Many Classes Can I Bunk?</a></li><li><a href="sgpa-to-cgpa-calculator.html">SGPA to CGPA Calculator</a></li><li><a href="./">CGPA Calculator</a></li></ul>
+<script>
+function calc(){const a=+document.getElementById('a').value,t=+document.getElementById('t').value,g=+document.getElementById('target').value/100;if(!t||a<0||a>t){document.getElementById('msg').textContent='Enter valid numbers: attended cannot exceed total.';return}const p=a/t*100;document.getElementById('out').textContent=p.toFixed(1)+'%';document.getElementById('msg').innerHTML=a/t>=g?'✅ Safe. You can bunk <b>'+Math.floor(a/g-t)+'</b> more class(es) and stay at/above target.':'🚨 Below target. Attend next <b>'+Math.ceil((g*t-a)/(1-g))+'</b> class(es) in a row to recover.'}
+</script>
+<script data-goatcounter="https://saketh076.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</main></body></html>

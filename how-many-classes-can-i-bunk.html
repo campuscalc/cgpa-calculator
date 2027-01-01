@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Many Classes Can I Bunk? Bunk Calculator for 75% Attendance | CampusCalc</title>
+<meta name="description" content="Find exactly how many classes you can bunk without falling below 75% attendance. Free bunk calculator with formula, examples and recovery plan.">
+<link rel="canonical" href="https://campuscalc.github.io/cgpa-calculator/how-many-classes-can-i-bunk.html">
+<style>body{font-family:system-ui,Arial,sans-serif;background:#0b0714;color:#f3f0ff;margin:0;line-height:1.65}main{max-width:760px;margin:auto;padding:32px 18px 60px}a{color:#c4b5fd}.card{background:#150d28;border:1px solid #2a1f45;border-radius:18px;padding:24px;margin:22px 0}input{width:100%;padding:12px;border-radius:10px;border:1px solid #37265e;background:#0f0920;color:#fff;box-sizing:border-box;margin:6px 0 14px}button{background:linear-gradient(135deg,#7c3aed,#db2777);color:#fff;border:0;padding:14px 24px;border-radius:12px;font-weight:800;cursor:pointer}.big{font-size:2.4rem;font-weight:900}table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #2a1f45;text-align:left}</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How many classes can I bunk at 75% attendance?","acceptedAnswer":{"@type":"Answer","text":"Safe bunks = floor(attended ÷ 0.75 − total classes). Example: 60 attended of 70 total gives floor(80−70)=10 safe bunks."}},{"@type":"Question","name":"What if my attendance is below 75%?","acceptedAnswer":{"@type":"Answer","text":"You cannot bunk. Attend ceil((0.75×total−attended)÷0.25) classes in a row to get back to 75%."}}]}</script>
+</head><body><main>
+<p><a href="./">← CampusCalc home</a></p>
+<h1>How Many Classes Can I Bunk?</h1>
+<p>Every student asks this before a trip, fest or lazy Monday. Enter your numbers — get your exact safe bunk limit for 75% (or any target).</p>
+<div class="card">
+<label>Classes attended</label><input id="a" type="number" min="0" placeholder="e.g. 60">
+<label>Total classes held</label><input id="t" type="number" min="1" placeholder="e.g. 70">
+<label>Minimum attendance % required</label><input id="target" type="number" min="1" max="100" value="75">
+<button onclick="calc()">Calculate My Bunks</button>
+<p class="big" id="out"></p><p id="msg"></p></div>
+<h2>Bunk formula</h2>
+<p><strong>Safe bunks = floor(Attended ÷ Target − Total)</strong>, where Target is 0.75 for 75%.</p>
+<table><tr><th>Attended / Total</th><th>Attendance</th><th>Safe bunks (75%)</th></tr>
+<tr><td>60 / 70</td><td>85.7%</td><td>10</td></tr>
+<tr><td>45 / 55</td><td>81.8%</td><td>5</td></tr>
+<tr><td>38 / 50</td><td>76.0%</td><td>0</td></tr>
+<tr><td>30 / 50</td><td>60.0%</td><td>0 — attend 30 in a row</td></tr></table>
+<p>Tip: keep a 2–3 class buffer. One surprise extra class or a marking error can push you below the line.</p>
+<h2>More free tools</h2><ul><li><a href="attendance-percentage-calculator.html">Attendance Percentage Calculator</a></li><li><a href="sgpa-to-cgpa-calculator.html">SGPA to CGPA Calculator</a></li><li><a href="./">CGPA Calculator</a></li></ul>
+<script>
+function calc(){const a=+document.getElementById('a').value,t=+document.getElementById('t').value,g=+document.getElementById('target').value/100;if(!t||a<0||a>t){document.getElementById('msg').textContent='Enter valid numbers: attended cannot exceed total.';return}const p=(a/t*100).toFixed(1);if(a/t>=g){const b=Math.floor(a/g-t);document.getElementById('out').textContent=b+' safe bunk(s)';document.getElementById('msg').innerHTML='Current attendance '+p+'%. After '+b+' bunk(s) you stay at/above target — keep a small buffer.'}else{document.getElementById('out').textContent='0 bunks 😬';document.getElementById('msg').innerHTML='Current attendance '+p+'%, below target. Attend next <b>'+Math.ceil((g*t-a)/(1-g))+'</b> class(es) in a row first.'}}
+</script>
+<script data-goatcounter="https://saketh076.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</main></body></html>
